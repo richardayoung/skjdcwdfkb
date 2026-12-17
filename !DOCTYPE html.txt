@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Personal Budget Dashboard</title>
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: #f4f7f6;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      margin: 0;
+    }
+    .container {
+      background: #ffffff;
+      padding: 2rem;
+      border-radius: 8px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+      width: 100%;
+      max-width: 450px;
+    }
+    h1, h2 {
+      margin-top: 0;
+      color: #333;
+      text-align: center;
+    }
+    .form-group {
+      margin-bottom: 1rem;
+    }
+    label {
+      display: block;
+      margin-bottom: 0.4rem;
+      color: #555;
+      font-weight: 500;
+    }
+    input {
+      width: 100%;
+      padding: 0.6rem;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+      box-sizing: border-box;
+    }
+    button {
+      width: 100%;
+      padding: 0.75rem;
+      background-color: #0066cc;
+      color: white;
+      border: none;
+      border-radius: 4px;
+      font-size: 1rem;
+      cursor: pointer;
+    }
+    button:hover {
+      background-color: #0052a3;
+    }
+    .error {
+      color: #d93025;
+      font-size: 0.875rem;
+      margin-top: 0.5rem;
+      text-align: center;
+      display: none;
+    }
+    .hidden {
+      display: none;
+    }
+    .info-box {
+      background: #f9fafb;
+      padding: 1rem;
+      border-radius: 6px;
+      margin-bottom: 1.5rem;
+      border: 1px solid #e5e7eb;
+    }
+    .info-box p {
+      margin: 0.3rem 0;
+      color: #374151;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 1rem;
+    }
+    th, td {
+      text-align: left;
+      padding: 0.75rem;
+      border-bottom: 1px solid #e5e7eb;
+      font-size: 0.9rem;
+    }
+    th {
+      background-color: #f3f4f6;
+      color: #374151;
+    }
+    .logout-btn {
+      margin-top: 1.5rem;
+      background-color: #6b7280;
+    }
+    .logout-btn:hover {
+      background-color: #4b5563;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Login View -->
+  <div id="login-view" class="container">
+    <h1>Demo Workspace</h1>
+    <form id="login-form">
+      <div class="form-group">
+        <label for="username">Username</label>
+        <input type="text" id="username" placeholder="Enter demo" required>
+      </div>
+      <div class="form-group">
+        <label for="password">Password</label>
+        <input type="password" id="password" placeholder="Enter 1234" required>
+      </div>
+      <button type="submit">Log In</button>
+      <p id="error-msg" class="error">Invalid credentials. Try "demo" and "1234".</p>
+    </form>
+  </div>
+
+  <!-- Dashboard View -->
+  <div id="dashboard-view" class="container hidden">
+    <h2>Personal Expense Tracker</h2>
+    
+    <div class="info-box">
+      <p><strong>Profile Name:</strong> Jane Doe</p>
+      <p><strong>Workspace ID:</strong> DEMO-001</p>
+    </div>
+
+    <h3>Recent Entries</h3>
+    <table>
+      <thead>
+        <tr>
+          <th>Date</th>
+          <th>Category</th>
+          <th>Amount</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>01 Oct 2026</td>
+          <td>Groceries</td>
+          <td>$85.50</td>
+        </tr>
+        <tr>
+          <td>05 Oct 2026</td>
+          <td>Utilities</td>
+          <td>$120.00</td>
+        </tr>
+        <tr>
+          <td>12 Oct 2026</td>
+          <td>Books</td>
+          <td>$42.00</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <button id="logout-btn" class="logout-btn">Log Out</button>
+  </div>
+
+  <script>
+    const loginForm = document.getElementById('login-form');
+    const loginView = document.getElementById('login-view');
+    const dashboardView = document.getElementById('dashboard-view');
+    const errorMsg = document.getElementById('error-msg');
+    const logoutBtn = document.getElementById('logout-btn');
+
+    // Demo credentials
+    const DEMO_USER = "demo";
+    const DEMO_PASS = "1234";
+
+    loginForm.addEventListener('submit', function(event) {
+      event.preventDefault(); // Prevent page reload
+      
+      const enteredUser = document.getElementById('username').value;
+      const enteredPass = document.getElementById('password').value;
+
+      if (enteredUser === DEMO_USER && enteredPass === DEMO_PASS) {
+        errorMsg.style.display = 'none';
+        loginView.classList.add('hidden');
+        dashboardView.classList.remove('hidden');
+      } else {
+        errorMsg.style.display = 'block';
+      }
+    });
+
+    logoutBtn.addEventListener('click', function() {
+      loginForm.reset();
+      dashboardView.classList.add('hidden');
+      loginView.classList.remove('hidden');
+    });
+  </script>
+
+</body>
+</html>
